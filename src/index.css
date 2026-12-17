@@ -74,6 +74,23 @@ a {
   box-shadow: 0 8px 30px -24px rgb(15 23 42 / 35%);
 }
 
+.appearance-toggle {
+  padding: 0;
+  line-height: 1;
+}
+
+.appearance-toggle svg {
+  display: block;
+  flex: none;
+}
+
+.dark .appearance-toggle:hover {
+  background-color: #f6f8fb;
+  border-color: #d7dde8;
+  color: #121722;
+  box-shadow: 0 3px 12px rgb(2 6 23 / 25%);
+}
+
 .skills-marquee {
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
@@ -83,6 +100,56 @@ a {
   width: max-content;
   white-space: nowrap;
   animation: skills-scroll 48s linear infinite;
+}
+.hero-cta {
+  background: var(--card);
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.hero-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f7f8fa;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+:root {
+  /* Hero button customization */
+  --hero-hover-bg: #0b0b0b;
+  --hero-hover-text: #ffffff;
+  --hero-hover-border: #4a4949;
+  --hero-hover-shadow: rgba(40, 39, 39, 0.25);
+}
+
+.hero-cta {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.hero-cta:hover {
+  background: var(--hero-hover-bg);
+  color: var(--hero-hover-text);
+  border-color: var(--hero-hover-border);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px var(--hero-hover-shadow);
+}
+
+/* Transparent View Projects button */
+.hero-cta--ghost {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.hero-cta--ghost:hover {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--accent);
+  transform: translateY(-2px);
 }
 
 @keyframes skills-scroll {
@@ -1522,4 +1589,10 @@ a {
     width: 0.5rem;
     height: 0.5rem;
   }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

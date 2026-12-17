@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { motion } from 'framer-motion'
 import SectionTitle from './components/SectionTitle'
 import GridProjectCard from './components/GridProjectCard'
@@ -37,6 +38,20 @@ function MoonIcon() {
     <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
       <path d="M20 15.23A9 9 0 1 1 8.77 4 7.5 7.5 0 1 0 20 15.23Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  )
+}
+
+function AppearanceButton({ darkMode, onClick, className }) {
+  return (
+    <button
+      type="button"
+      aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+      onClick={onClick}
+      className={className}
+    >
+      {darkMode ? <SunIcon /> : <MoonIcon />}
+    </button>
   )
 }
 
@@ -666,6 +681,49 @@ function App() {
   const lastScrollY = useRef(0)
   const scrollRaf = useRef(0)
 
+  const toggleAppearance = (event) => {
+    const root = document.documentElement
+    const next = !darkMode
+    const applyTheme = () => {
+      flushSync(() => setDarkMode(next))
+      root.classList.toggle('dark', next)
+    }
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      applyTheme()
+      return
+    }
+
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
+    const x = left + width / 2
+    const y = top + height / 2
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    )
+
+    const viewTransition = document.startViewTransition(applyTheme)
+
+    viewTransition.ready.then(() => {
+      root.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 200,
+          easing: 'ease-in',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      )
+    })
+  }
+
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
   }, [darkMode])
@@ -751,8 +809,13 @@ function App() {
   if (isProjectsPage) {
     return (
       <div className="projects-page relative min-h-screen overflow-x-hidden bg-(--bg) text-(--text-primary)">
+        <AppearanceButton
+          darkMode={darkMode}
+          onClick={toggleAppearance}
+          className="appearance-toggle appearance-toggle--mobile fixed right-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line) bg-(--glass) text-(--text-soft) shadow-md backdrop-blur-xl transition hover:border-(--accent) hover:text-(--accent) md:hidden"
+        />
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(24,28,34,0.12),transparent_42%),radial-gradient(circle_at_80%_0%,rgba(64,72,86,0.08),transparent_34%),linear-gradient(to_bottom,var(--bg),var(--bg))]" />
-        <main className="projects-page-shell mx-auto flex w-full max-w-7xl flex-col px-4 pb-24 pt-12 md:px-6 lg:px-8 md:pt-16">
+        <main className="projects-page-shell mx-auto flex w-full max-w-7xl flex-col px-4 pb-24 pt-16 md:px-6 lg:px-8 md:pt-16">
           <section className="unified-section">
             <div className="projects-page-header flex flex-wrap items-center gap-4">
               <a
@@ -799,6 +862,11 @@ function App() {
     <div className="relative min-h-screen overflow-x-hidden bg-(--bg) text-(--text-primary)">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(24,28,34,0.12),transparent_42%),radial-gradient(circle_at_80%_0%,rgba(64,72,86,0.08),transparent_34%),linear-gradient(to_bottom,var(--bg),var(--bg))]" />
 
+      <AppearanceButton
+        darkMode={darkMode}
+        onClick={toggleAppearance}
+        className="appearance-toggle appearance-toggle--mobile fixed right-4 top-4 z-40 inline-flex h-10 w-10 items-center justify-center rounded-full border border-(--line) bg-(--glass) text-(--text-soft) shadow-md backdrop-blur-xl transition hover:border-(--accent) hover:text-(--accent) md:hidden"
+      />
       <header
         className={`glass-header hidden fixed inset-x-0 top-0 z-30 border-b border-(--line) transition-transform duration-300 md:block ${
           showNav ? 'translate-y-0' : '-translate-y-full'
@@ -841,8 +909,8 @@ function App() {
               type="button"
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
               title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              onClick={() => setDarkMode((prev) => !prev)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-(--line) bg-(--card) text-(--text-soft) transition hover:border-(--accent) hover:text-(--accent)"
+              onClick={toggleAppearance}
+              className="appearance-toggle inline-flex h-8 w-8 items-center justify-center rounded-full border border-(--line) bg-(--card) text-(--text-soft) transition hover:border-(--accent) hover:text-(--accent)"
             >
               {darkMode ? <SunIcon /> : <MoonIcon />}
             </button>
@@ -850,7 +918,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-7xl flex-col px-3 pb-24 pt-10 md:px-5 lg:px-6 md:pt-28">
+      <main className="mx-auto flex w-full max-w-7xl flex-col px-3 pb-24 pt-16 md:px-5 lg:px-6 md:pt-28">
         <MotionSection
           ref={heroRef}
           id="hero"
@@ -872,13 +940,15 @@ function App() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="mailto:kailash.s2376@gmail.com"
-                  className="hidden rounded-full border border-(--line) bg-(--card) px-5 py-2 text-sm font-semibold text-(--text-primary) transition-all duration-300 hover:border-(--accent) hover:bg-(--accent) hover:text-white hover:shadow-lg md:inline-flex"
+                  className="hero-cta hidden rounded-full border border-(--line) px-5 py-2 text-sm font-semibold transition-all duration-200 md:inline-flex"
+
                 >
-                  Let us connect
+                  Let's connect
                 </a>
                 <a
                   href="#all-projects"
-                  className="hidden rounded-full border border-(--line) bg-transparent px-5 py-2 text-sm font-semibold text-(--text-soft) transition-all duration-300 hover:border-(--accent) hover:bg-(--accent) hover:text-(--text-white) hover:shadow-lg md:inline-flex"
+                  className="hero-cta hidden rounded-full border border-(--line) px-5 py-2 text-sm font-semibold transition-all duration-200 md:inline-flex"
+
                 >
                   View projects
                 </a>
