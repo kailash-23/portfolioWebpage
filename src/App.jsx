@@ -12,12 +12,12 @@ function IconButton({ label, children, compact = false, ...props }) {
     <a
       aria-label={label}
       title={label}
-      className={`group inline-flex items-center justify-center rounded-full border border-(--line) bg-(--card) text-(--text-soft) transition-all duration-300 hover:border-(--accent) hover:bg-(--accent) hover:text-white hover:shadow-lg ${
+      className={`icon-button group inline-flex items-center justify-center rounded-full border border-(--line) bg-(--card) text-(--text-soft) transition-all duration-300 hover:border-(--button-hover-border) hover:bg-(--button-hover-bg) hover:text-(--button-hover-text) hover:shadow-lg ${
         compact ? 'h-8 w-8' : 'h-11 w-11'
       }`}
       {...props}
     >
-      <span className="group-hover:text-white [&_svg]:transition-colors [&_svg]:duration-300 [&_svg]:stroke-current [&_svg]:fill-none">
+      <span className="group-hover:text-(--button-hover-text) [&_svg]:transition-colors [&_svg]:duration-300 [&_svg]:stroke-current [&_svg]:fill-none">
         {children}
       </span>
     </a>
@@ -73,7 +73,7 @@ function LinkedinIcon() {
 
 function LeetcodeIcon() {
   return (
-    <span className="text-[11px] font-bold tracking-[0.06em] transition-colors duration-300 group-hover:text-white">LC</span>
+    <span className="text-[11px] font-bold tracking-[0.06em] transition-colors duration-300 group-hover:text-(--button-hover-text)">LC</span>
   )
 }
 
@@ -584,8 +584,8 @@ const journeyTimeline = [
     icon: '💼',
     title: 'Backend Developer',
     subtitle: 'EIT (The Golden Element)',
-    date: '2025 - 2026 (Present)',
-    latest: true,
+    date: '2025 - DEC 2025',
+    latest: false,
     points: [
       'Backend development and automation systems',
     ],
@@ -605,7 +605,8 @@ const journeyTimeline = [
     icon: '🎓',
     title: 'B.E Computer Science Engineering',
     subtitle: 'KCG College of Technology, Chennai',
-    date: '2023 - 2027',
+    date: '2023 - 2027 (Final Year)',
+    latest: true,
     points: [
       'Computer Science Engineering',
     ],

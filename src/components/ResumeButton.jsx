@@ -33,7 +33,7 @@ export default function ResumeButton() {
     <MotionButton
       onClick={handleDownload}
       whileTap={{ scale: 0.98 }}
-      className="inline-flex items-center gap-2 rounded-full border border-(--line) bg-(--card) px-6 py-3 font-semibold text-(--text-primary) transition-all duration-300 hover:border-(--accent) hover:bg-(--accent) hover:text-white hover:shadow-lg"
+      className="resume-button inline-flex items-center gap-2 rounded-full border border-(--line) bg-(--card) px-6 py-3 font-semibold text-(--text-primary) transition-all duration-300 hover:border-(--button-hover-border) hover:bg-(--button-hover-bg) hover:text-(--button-hover-text) hover:shadow-lg"
     >
       <FileIcon />
       Download Resume
